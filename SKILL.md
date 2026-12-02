@@ -70,7 +70,7 @@ agent_created: true
 | 网易云 | 站点接口返回空，回退官方 web 搜索 | 官方 `player/url`，部分免费曲可用 | 官方 + qijieya | ⚠️ 条件可用，VIP 曲 `code=-110` |
 | QQ音乐 | `tang.api.s01s.cn` | 同接口 `mid` | 详情字段 | ❌ 本机 TLS 握手失败 |
 | 酷我 | `oiapi.net/api/Kuwo` | 详情 `n + br` | 无 | ✅ 主力可用，FLAC/MP3/OGG/AAC |
-| JOOX | `apicx.asia` + 内置 token | 详情 `播放链接` 多档 | 详情 `歌词内容` | ✅ 可用，直链短时效 |
+| JOOX | `apicx.asia` + token（仓库不内置，需配置） | 详情 `播放链接` 多档 | 详情 `歌词内容` | ✅ 可用，直链短时效 |
 
 站点交互全貌（搜索栏、播放器、歌单、快捷键、localStorage 结构、四源数据流、已知坑）见 [`references/site-analysis.md`](references/site-analysis.md)。上游接口契约见 [`references/upstream-api.md`](references/upstream-api.md)。
 
@@ -417,7 +417,7 @@ uid 只用于定位；酷我/JOOX/QQ 真正解析还需要 `locator`。
 
 - `download` 默认从 `--pick` 开始逐条尝试；`--no-fallback` 关闭。
 - 遇到 `E_USAGE/E_CONFIG/E_UNSUPPORTED` 立即停止。
-- 默认下载源 `kuwo,joox`；需要网易云时显式 `--source netease,kuwo`。
+- 默认下载源 `kuwo,joox`（未配置 JOOX token 时自动跳过 joox）；需要网易云时显式 `--source netease,kuwo`。
 
 ---
 
