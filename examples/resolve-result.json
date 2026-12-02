@@ -1,0 +1,56 @@
+{
+  "ok": true,
+  "command": "resolve",
+  "data": {
+    "track": {
+      "uid": "kuwo-MUSIC_93157",
+      "source": "kuwo",
+      "source_label": "酷我",
+      "track_id": "MUSIC_93157",
+      "title": "江南-《你很》电影片头曲",
+      "artist": "林俊杰",
+      "album": "第二天堂",
+      "duration_sec": 267,
+      "cover_url": "https://img2.kuwo.cn/star/albumcover/800/s4s60/86/1922632933.jpg",
+      "quality_hint": "flac",
+      "quality_label": "LOSSLESS",
+      "quality_verified": false,
+      "playable": "yes",
+      "lyrics_available": false,
+      "locator": {
+        "keyword": "林俊杰",
+        "index": 1
+      },
+      "extra": {
+        "via": "oiapi"
+      }
+    },
+    "stream": {
+      "url": "https://kw-er.kuwo.cn/.../F000004TXEXY2G2c7C.flac?bitrate$2000&format$flac",
+      "host": "kw-er.kuwo.cn",
+      "format": "flac",
+      "bitrate_kbps": 2000,
+      "declared_quality": "LOSSLESS",
+      "quality_verified": false,
+      "expires_hint": "酷我直链带签名与时效，解析后应立即使用。",
+      "size_bytes": "29.93Mb",
+      "level": "ff"
+    },
+    "lyrics": null,
+    "match": {
+      "confidence": "high",
+      "expected_title": "江南-《你很》电影片头曲",
+      "resolved_title": "江南-《你很》电影片头曲"
+    }
+  },
+  "error": null,
+  "warnings": [],
+  "meta": {
+    "skill": "musicsquare",
+    "version": "1.0.0",
+    "site": "https://charlespikachu.github.io/musicsquare/",
+    "generated_at": "2026-12-02T09:40:10+09:00",
+    "elapsed_ms": 620,
+    "config_source": "defaults"
+  }
+}

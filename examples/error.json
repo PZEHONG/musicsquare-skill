@@ -1,0 +1,24 @@
+{
+  "ok": false,
+  "command": "resolve",
+  "data": null,
+  "error": {
+    "code": "E_TRACK_UNAVAILABLE",
+    "message": "网易云未返回可播放地址（上游 code=-110，通常是 VIP/版权受限）",
+    "retryable": false,
+    "hint": "换一个源（kuwo/joox）或换一首歌。",
+    "details": {
+      "upstream_code": -110,
+      "track_id": "2041026502"
+    }
+  },
+  "warnings": [],
+  "meta": {
+    "skill": "musicsquare",
+    "version": "1.0.0",
+    "site": "https://charlespikachu.github.io/musicsquare/",
+    "generated_at": "2026-12-02T09:41:00+09:00",
+    "elapsed_ms": 340,
+    "config_source": "defaults"
+  }
+}

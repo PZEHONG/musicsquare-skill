@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "savedAt": "2026-12-02T09:40:00+09:00",
+  "favorites": [],
+  "playlists": [
+    {
+      "id": "pl-1796171989895-18a6",
+      "name": "书评 BGM · 温柔治愈",
+      "tracks": [
+        {
+          "uid": "kuwo-MUSIC_93157",
+          "source": "kuwo",
+          "displayIndex": 1,
+          "keyword": "林俊杰",
+          "songid": "MUSIC_93157",
+          "title": "江南-《你很》电影片头曲",
+          "artist": "林俊杰",
+          "album": "第二天堂",
+          "cover": "https://img2.kuwo.cn/star/albumcover/800/s4s60/86/1922632933.jpg",
+          "quality": "flac",
+          "qualityLabel": "LOSSLESS",
+          "duration_sec": 267,
+          "detailsLoaded": false,
+          "audioUrl": null,
+          "lrc": null,
+          "lrcUrl": null
+        }
+      ]
+    }
+  ]
+}

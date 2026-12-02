@@ -1,0 +1,88 @@
+{
+  "ok": true,
+  "command": "search",
+  "data": {
+    "keyword": "林俊杰",
+    "count": 2,
+    "results": [
+      {
+        "uid": "kuwo-MUSIC_93157",
+        "source": "kuwo",
+        "source_label": "酷我",
+        "track_id": "MUSIC_93157",
+        "title": "江南-《你很》电影片头曲",
+        "artist": "林俊杰",
+        "album": "第二天堂",
+        "duration_sec": 267,
+        "cover_url": "https://img2.kuwo.cn/star/albumcover/800/s4s60/86/1922632933.jpg",
+        "quality_hint": "flac",
+        "quality_label": "LOSSLESS",
+        "quality_verified": false,
+        "playable": "unknown",
+        "lyrics_available": false,
+        "locator": {
+          "keyword": "林俊杰",
+          "index": 1
+        },
+        "extra": {
+          "via": "oiapi"
+        }
+      },
+      {
+        "uid": "joox-ZB28D3A11FCEF8",
+        "source": "joox",
+        "source_label": "JOOX",
+        "track_id": "ZB28D3A11FCEF8",
+        "title": "修煉愛情",
+        "artist": "林俊傑",
+        "album": "因你 而在",
+        "duration_sec": 287,
+        "cover_url": null,
+        "quality_hint": null,
+        "quality_label": null,
+        "quality_verified": false,
+        "playable": "unknown",
+        "lyrics_available": null,
+        "locator": {
+          "keyword": "林俊杰",
+          "index": 1
+        },
+        "extra": {
+          "joox_song_id": "490713631",
+          "via": "apicx"
+        }
+      }
+    ],
+    "sources": [
+      {
+        "source": "kuwo",
+        "label": "酷我",
+        "status": "ok",
+        "count": 1,
+        "elapsed_ms": 587,
+        "via": "oiapi",
+        "note": null
+      },
+      {
+        "source": "joox",
+        "label": "JOOX",
+        "status": "ok",
+        "count": 1,
+        "elapsed_ms": 1385,
+        "via": "apicx",
+        "note": null
+      }
+    ],
+    "deduped": 0
+  },
+  "error": null,
+  "warnings": [],
+  "meta": {
+    "skill": "musicsquare",
+    "version": "1.0.0",
+    "site": "https://charlespikachu.github.io/musicsquare/",
+    "generated_at": "2026-12-02T09:40:00+09:00",
+    "elapsed_ms": 1400,
+    "config_source": "defaults"
+  }
+}
