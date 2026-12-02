@@ -482,7 +482,7 @@ uid 只用于定位；酷我/JOOX/QQ 真正解析还需要 `locator`。
 
 ### 11.4 依赖
 
-- Python 3.9+（实测 3.13.12），仅标准库。
+- Python 3.11+（实测 3.13.12），仅标准库。
 - 可选：ffprobe（FFmpeg）。没有也能下载，只是 `quality_verified=false` 并带 `FFPROBE_MISSING`。
 - 不需要浏览器、Node、数据库。
 

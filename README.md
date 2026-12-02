@@ -33,7 +33,7 @@
 
 ## 环境要求
 
-- Python 3.9+
+- Python 3.11+（CI 覆盖 3.11 / 3.12 / 3.13）
 - 仅标准库；无第三方依赖
 - 可选：`ffprobe`（FFmpeg），用于实测码率/时长；没有也能下载，只是 `quality_verified=false`
 
