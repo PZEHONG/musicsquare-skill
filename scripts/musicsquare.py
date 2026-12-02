@@ -304,8 +304,7 @@ def load_config(explicit: Optional[str] = None) -> Tuple[Dict[str, Any], str]:
         raise SkillError("E_CONFIG", f"配置项类型错误：{exc}") from exc
     if cfg["timeout"] <= 0 or cfg["min_interval"] < 0 or cfg["max_bytes"] <= 0:
         raise SkillError("E_CONFIG", "timeout/min_interval/max_bytes 必须为正数")
-    if not str(cfg.get("joox_token") or "").strip():
-        cfg["joox_token"] = ""
+    cfg["joox_token"] = str(cfg.get("joox_token") or "").strip()
     return cfg, source
 
 
