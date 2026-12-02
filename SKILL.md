@@ -148,7 +148,7 @@ search <keyword> [--source LIST] [--limit N] [--dedupe]
 | 参数 | 说明 |
 |---|---|
 | `keyword` | 必填，歌名/歌手/组合 |
-| `--source` | 逗号分隔：`netease,qq,kuwo,joox`，或 `all`；默认 `netease,kuwo,joox` |
+| `--source` | 逗号分隔：`netease,qq,kuwo,joox`，或 `all`；默认 `netease,kuwo,joox`（未配置 JOOX token 时自动跳过 JOOX） |
 | `--limit` | 每源条数 1–30，默认 10；超过 30 会收敛并给 `LIMIT_CLAMPED` |
 | `--dedupe` | 按“标题+歌手”去重（跨源），默认保留重复版本 |
 
@@ -186,7 +186,7 @@ download [keyword] [--keyword K] [--source LIST] [--pick N] [--limit N] [--quali
 |---|---|
 | `keyword` | 位置参数；不传时用 `--uid/--from/--id`。用 `--uid` 下载酷我/JOOX 时，仍需提供产生该结果的搜索词（位置参数或 `--keyword`） |
 | `--keyword` | 精确模式下的搜索词别名；与位置参数二选一 |
-| `--source` | 关键词模式下可多源（默认 `kuwo,joox`）；精确模式下必须单源 |
+| `--source` | 关键词模式下可多源（默认 `kuwo,joox`；未配置 JOOX token 时自动跳过 joox）；精确模式下必须单源 |
 | `--pick` | 从聚合结果第 N 条开始尝试，默认 1；失败会继续下一条 |
 | `--out-dir` | 默认 `./musicsquare-downloads`；建议传绝对路径 |
 | `--name` | 文件名模板，默认 `{artist} - {title}`；可用 `{album}`、`{source}`、`{quality}`、`{ext}`、`{track_id}`、`{uid}` |
@@ -448,7 +448,7 @@ uid 只用于定位；酷我/JOOX/QQ 真正解析还需要 `locator`。
 
 ```json
 {
-  "joox_token": "f84ao9lMF_q7husBWRfgUw",
+  "joox_token": "",
   "timeout": 15,
   "min_interval": 0.35,
   "out_dir": "./musicsquare-downloads",
@@ -459,7 +459,7 @@ uid 只用于定位；酷我/JOOX/QQ 真正解析还需要 `locator`。
 
 | 键 | 类型 | 说明 |
 |---|---|---|
-| `joox_token` | string | JOOX 接口 token；默认用站点内置公开值 |
+| `joox_token` | string | JOOX 接口 token；默认空，需通过环境变量/配置提供，否则 JOOX 源报 `E_CONFIG`。可从站点源码的 `JOOX_TOKEN` 或 Network 面板的 `joox_music` 请求获取 |
 | `timeout` | number | 单请求超时秒数 |
 | `min_interval` | number | 同 host 请求最小间隔秒数 |
 | `out_dir` | string | 默认下载目录 |

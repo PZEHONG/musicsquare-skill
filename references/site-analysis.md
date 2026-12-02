@@ -81,7 +81,7 @@
 | 网易云 | `api.qijieya.cn/meting` 的 `type=search` | 同服务 `type=url&id=` | 同服务 `type=lrc&id=` | 搜索结果的 `url` 里带 `id`，站点从中解析 `songid`；详情阶段只补歌词与音质标签 |
 | QQ音乐 | `tang.api.s01s.cn/music_open_api.php?msg=&type=json` | 同接口 `&mid=` 返回 `song_play_url_*` | 详情字段 `song_lyric` | 搜索只拿 `song_mid` 列表；详情按 `msg + mid` 再请求 |
 | 酷我 | `oiapi.net/api/Kuwo?msg=&page=1&limit=` | 同接口 `&n=<序号>&br=` | 无 | 详情接口**按关键词重新搜索并取第 n 条**，不是按 rid 查询 |
-| JOOX | `apicx.asia/api/joox_music?msg=&token=&br=4` | 同接口 `&n=<序号>` 的 `播放链接` 字典 | 详情字段 `歌词内容` | 站点内置公开 token；详情按 `msg + n` 重新搜索 |
+| JOOX | `apicx.asia/api/joox_music?msg=&token=&br=4` | 同接口 `&n=<序号>` 的 `播放链接` 字典 | 详情字段 `歌词内容` | token 由站点前端提供；详情按 `msg + n` 重新搜索 |
 
 ### 2.1 站点自身的音质选择
 

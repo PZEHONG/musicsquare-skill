@@ -299,7 +299,7 @@ GET https://apicx.asia/api/joox_music?msg=<关键词>&token=<token>&br=4
 
 - 最多约 16 条，`limit` 参数无效。
 - 无结果时返回 **HTTP 500**，body 仍是 JSON：`{"code":500,"msg":"未搜索到相关歌曲"}`。
-- token 是站点硬编码的公开 token：`f84ao9lMF_q7husBWRfgUw`；可通过环境变量覆盖。
+- token 由站点前端提供；本仓库不内置第三方 token，请通过 `MUSICSQUARE_JOOX_TOKEN` 或配置文件传入。
 
 ### 4.2 详情 / 取流 / 歌词
 

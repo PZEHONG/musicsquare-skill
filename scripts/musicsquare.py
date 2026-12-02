@@ -38,9 +38,10 @@ SKILL_NAME = "musicsquare"
 VERSION = "1.0.0"
 
 SITE_URL = "https://charlespikachu.github.io/musicsquare/"
-# 该值来自皮卡丘音乐站前端公开源码，不是本仓库的私密凭据，且可能随时失效。
-# 长期使用请通过 MUSICSQUARE_JOOX_TOKEN 或配置文件覆盖。
-DEFAULT_JOOX_TOKEN = "f84ao9lMF_q7husBWRfgUw"
+# 仓库不内置第三方 token。JOOX 源需要你自行提供站点前端使用的公开 token：
+#   export MUSICSQUARE_JOOX_TOKEN="..."
+# 未配置时 JOOX 会明确报 E_CONFIG，不影响酷我/网易云等其它源。
+DEFAULT_JOOX_TOKEN = ""
 DEFAULT_UA = (
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
     "AppleWebKit/537.36 (KHTML, like Gecko) "
@@ -304,7 +305,7 @@ def load_config(explicit: Optional[str] = None) -> Tuple[Dict[str, Any], str]:
     if cfg["timeout"] <= 0 or cfg["min_interval"] < 0 or cfg["max_bytes"] <= 0:
         raise SkillError("E_CONFIG", "timeout/min_interval/max_bytes 必须为正数")
     if not str(cfg.get("joox_token") or "").strip():
-        raise SkillError("E_CONFIG", "joox_token 不能为空")
+        cfg["joox_token"] = ""
     return cfg, source
 
 
@@ -888,6 +889,12 @@ def _quality_label(fmt: Any, bitrate: Any) -> Optional[str]:
 
 
 def search_joox(keyword: str, limit: int, http: HttpClient, token: str) -> Tuple[List[Dict[str, Any]], Dict[str, Any]]:
+    if not str(token or "").strip():
+        raise SkillError(
+            "E_CONFIG",
+            "JOOX 源需要 token，但当前未配置",
+            hint="设置 MUSICSQUARE_JOOX_TOKEN（或配置文件 joox_token）后重试；不使用 JOOX 时可用 --source kuwo,netease。",
+        )
     url = (
         "https://apicx.asia/api/joox_music?msg="
         f"{urllib.parse.quote(keyword)}&token={urllib.parse.quote(token)}&br=4"
@@ -1293,6 +1300,12 @@ def fetch_lyrics_only(
     if source == "netease":
         text = fetch_netease_lyrics(track, http)
     elif source == "joox":
+        if not str(cfg.get("joox_token") or "").strip():
+            raise SkillError(
+                "E_CONFIG",
+                "JOOX 源需要 token，但当前未配置",
+                hint="设置 MUSICSQUARE_JOOX_TOKEN（或配置文件 joox_token）后重试。",
+            )
         keyword, index = _require_locator(track)
         url = (
             "https://apicx.asia/api/joox_music?msg="
@@ -1576,6 +1589,12 @@ def resolve_joox(
 ) -> Tuple[Dict[str, Any], Optional[str], Dict[str, Any]]:
     keyword, index = _require_locator(track)
     token = http.cfg_token if hasattr(http, "cfg_token") else DEFAULT_JOOX_TOKEN
+    if not str(token or "").strip():
+        raise SkillError(
+            "E_CONFIG",
+            "JOOX 源需要 token，但当前未配置",
+            hint="设置 MUSICSQUARE_JOOX_TOKEN（或配置文件 joox_token）后重试。",
+        )
     url = (
         "https://apicx.asia/api/joox_music?msg="
         f"{urllib.parse.quote(keyword)}&n={index}"
@@ -2309,8 +2328,22 @@ def render_human(env: Dict[str, Any]) -> str:
 def cmd_search(args: argparse.Namespace, cfg: Dict[str, Any], http: HttpClient) -> Dict[str, Any]:
     started = time.monotonic()
     sources = parse_sources(args.source, DEFAULT_SEARCH_SOURCES)
+    if not args.source and not str(cfg.get("joox_token") or "").strip():
+        sources = [s for s in sources if s != "joox"]
     tracks, reports, warnings = run_search(args.keyword, sources, args.limit, http, cfg)
     if not tracks:
+        config_errors = [
+            r for r in reports
+            if (r.get("error") or {}).get("code") == "E_CONFIG"
+        ]
+        if config_errors:
+            err = config_errors[0]["error"]
+            raise SkillError(
+                "E_CONFIG",
+                err.get("message") or "音乐源配置缺失",
+                hint=err.get("hint"),
+                details={"sources": reports},
+            )
         raise SkillError(
             "E_SOURCE_UNAVAILABLE",
             "所有已选音乐源均未返回结果",
@@ -2466,8 +2499,22 @@ def _download_targets(
     if not keyword:
         raise SkillError("E_USAGE", "download 需要关键词，或使用 --uid / --from")
     sources = parse_sources(args.source, DEFAULT_DOWNLOAD_SOURCES)
+    if not args.source and not str(cfg.get("joox_token") or "").strip():
+        sources = [s for s in sources if s != "joox"]
     tracks, reports, warnings = run_search(keyword, sources, args.limit, http, cfg)
     if not tracks:
+        config_errors = [
+            r for r in reports
+            if (r.get("error") or {}).get("code") == "E_CONFIG"
+        ]
+        if config_errors:
+            err = config_errors[0]["error"]
+            raise SkillError(
+                "E_CONFIG",
+                err.get("message") or "音乐源配置缺失",
+                hint=err.get("hint"),
+                details={"sources": reports},
+            )
         raise SkillError(
             "E_SOURCE_UNAVAILABLE",
             "没有搜到任何可下载曲目",
@@ -2810,7 +2857,11 @@ def cmd_doctor(args: argparse.Namespace, cfg: Dict[str, Any], http: HttpClient) 
             "ffprobe_version": _ffprobe_version(ffprobe) if ffprobe else None,
             "out_dir": out_dir_abs,
             "out_dir_writable": writable,
-            "joox_token_source": "env" if os.environ.get("MUSICSQUARE_JOOX_TOKEN") else "default",
+            "joox_token_source": (
+                "env" if os.environ.get("MUSICSQUARE_JOOX_TOKEN")
+                else "config" if str(cfg.get("joox_token") or "").strip()
+                else "none"
+            ),
         },
     }
     return envelope("doctor", data, warnings=warnings, started=started)

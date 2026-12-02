@@ -12,7 +12,7 @@
 
 ## 功能
 
-- **四源搜索**：网易云、QQ 音乐、酷我、JOOX，单源失败不影响整体（partial success）。
+- **四源搜索**：网易云、QQ 音乐、酷我、JOOX，单源失败不影响整体（partial success）。未配置 JOOX token 时，默认搜索/下载会自动跳过 JOOX。
 - **直链解析**：返回可播放 URL、音质、歌词、标题匹配置信度。
 - **下载校验**：落盘后做容器头识别 + SHA256 + 可选 ffprobe；自动写 sidecar。
 - **跨源回退**：`download` 默认从候选列表逐条尝试，VIP/版权/直链失效时自动换源。
@@ -27,7 +27,7 @@
 | 源 | 搜索 | 取流 | 歌词 | 备注 |
 |---|---|---|---|---|
 | 酷我 | ✅ | ✅ FLAC/MP3/OGG/AAC | ❌ | 主力可用源；详情按 `keyword + index` 重查 |
-| JOOX | ✅ | ✅ 多档含 FLAC | ✅ | 直链带 `vkey`，短时效 |
+| JOOX | ✅ | ✅ 多档含 FLAC | ✅ | 需配置 token；直链带 `vkey`，短时效 |
 | 网易云 | ⚠️ | ⚠️ 部分免费曲 | ✅ | 站点搜索接口返回空时回退官方 web 搜索；VIP 曲 `-110` |
 | QQ 音乐 | ❌ | ❌ | 代码已实现 | `tang.api.s01s.cn` 在当前网络 TLS 握手失败 |
 
@@ -115,7 +115,7 @@ python scripts/musicsquare.py playlist m3u --in playlist.json --out list.m3u8
 
 ```json
 {
-  "joox_token": "f84ao9lMF_q7husBWRfgUw",
+  "joox_token": "",
   "timeout": 15,
   "min_interval": 0.35,
   "out_dir": "./musicsquare-downloads",
@@ -134,7 +134,7 @@ python scripts/musicsquare.py playlist m3u --in playlist.json --out list.m3u8
 | `MUSICSQUARE_MAX_BYTES` | 单文件大小上限 |
 | `MUSICSQUARE_FFPROBE` | ffprobe 路径 |
 
-> `joox_token` 的默认值来自站点前端公开源码，不是本仓库的私密凭据，且可能失效；长期使用请自行覆盖。
+> `joox_token` 需要自行提供：它由站点前端使用，仓库不内置第三方 token。可在站点源码中搜索 `JOOX_TOKEN`，或从浏览器 Network 面板的 `joox_music` 请求中取 `token` 参数。未配置时 JOOX 源会明确报 `E_CONFIG`，酷我/网易云不受影响。
 
 ## 设计要点
 
